@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-brutal-yellow: #FFDE03;
+  --color-brutal-blue: #3D5AFE;
+  --color-brutal-pink: #FF4081;
+  --color-brutal-green: #00E676;
+  --color-brutal-black: #000000;
+  --color-brutal-white: #FFFFFF;
+
+  --animate-marquee: marquee 20s linear infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-[#F0F0F0] text-brutal-black;
+  }
+}
+
+@layer components {
+  .brutal-card {
+    @apply bg-white border-4 border-brutal-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all duration-200;
+  }
+  
+  .brutal-card:hover {
+    @apply translate-x-[-4px] translate-y-[-4px] shadow-[12px_12px_0px_0px_rgba(0,0,0,1)];
+  }
+
+  .brutal-btn {
+    @apply px-6 py-3 border-4 border-brutal-black font-black uppercase tracking-wider transition-all duration-200 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-x-[4px] active:translate-y-[4px];
+  }
+
+  .brutal-input {
+    @apply border-4 border-brutal-black px-4 py-2 outline-none focus:bg-brutal-yellow transition-colors;
+  }
+
+  .marquee-container {
+    @apply overflow-hidden whitespace-nowrap bg-brutal-black text-white py-2 border-y-4 border-brutal-black;
+  }
+
+  .marquee-content {
+    @apply inline-block animate-marquee font-black uppercase tracking-[0.2em] text-sm;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-brutal-white border-l-4 border-brutal-black;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brutal-yellow border-4 border-brutal-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)];
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-brutal-pink;
+}
